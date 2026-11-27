@@ -13,33 +13,33 @@ cask "bsubio" do
 
   on_macos do
     on_intel do
-      url "https://github.com/bsubio/cli/releases/download/v#{version}/cli_#{version}_darwin_amd64.tar.gz",
-        verified: "github.com/bsubio/cli/"
+      url "https://github.com/bsubio/cli/releases/download/v#{version}/cli_#{version}_darwin_amd64.tar.gz"
       sha256 "358da09e635370e4980f5cb6e83ccae82960427ed3c9266cde029476f34825b6"
     end
     on_arm do
-      url "https://github.com/bsubio/cli/releases/download/v#{version}/cli_#{version}_darwin_arm64.tar.gz",
-        verified: "github.com/bsubio/cli/"
+      url "https://github.com/bsubio/cli/releases/download/v#{version}/cli_#{version}_darwin_arm64.tar.gz"
       sha256 "ec30ced8ebf0feaa08c2485ab0f04e7b6a5b4005d62e5e615722147efd4ebfeb"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/bsubio/cli/releases/download/v#{version}/cli_#{version}_linux_amd64.tar.gz",
-        verified: "github.com/bsubio/cli/"
+      url "https://github.com/bsubio/cli/releases/download/v#{version}/cli_#{version}_linux_amd64.tar.gz"
       sha256 "6ab9e81e498529bf772f7d08d2276a63a1b316af71250cca6b753ec9ef692f26"
     end
     on_arm do
-      url "https://github.com/bsubio/cli/releases/download/v#{version}/cli_#{version}_linux_arm64.tar.gz",
-        verified: "github.com/bsubio/cli/"
+      url "https://github.com/bsubio/cli/releases/download/v#{version}/cli_#{version}_linux_arm64.tar.gz"
       sha256 "6066e510178ba24645b9e8e485f70810e984b4bd96883e3f6a1e312600727b91"
     end
   end
 
-  postflight do
-    if OS.mac?
-      system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{staged_path}/bsubio"]
+  postflight_steps do
+    on_macos do
+      run "/usr/bin/xattr",
+          args:         ["-dr", "com.apple.quarantine", "bsubio"],
+          chdir:        ".",
+          must_succeed: false,
+          print_stderr: false
     end
   end
 
